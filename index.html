@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Lingo Town · Sydney</title>
+<link rel="stylesheet" href="palette.css"><style>#chatToggle{display:none!important}
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;overflow:hidden;background:#aad6e9;color:#fff;font:14px system-ui}canvas{display:block}#world{position:fixed;inset:0;z-index:-1}header,aside,section,footer,#stick{position:fixed}header,aside{top:20px}header{left:20px;text-shadow:0 2px 7px #1238}b{font:bold italic 30px Georgia;letter-spacing:-1px}small{display:block;font:bold 10px system-ui;letter-spacing:2.5px;margin:4px 0 15px}button,section,#stick,#place{color:white;border:1px solid #ffffff50;background:#142e36df;border-radius:22px;padding:11px 16px;font:600 13px system-ui;box-shadow:0 4px 12px #15232622}button{cursor:pointer}button:hover{background:#244950}aside{right:18px;text-align:center}#map{border-radius:50%;border:4px solid ivory;box-shadow:0 4px 12px #1234;width:145px;margin:auto}#place{display:block;padding:6px;margin-top:6px;font-size:12px}section{bottom:24px;left:50%;transform:translateX(-50%);width:min(420px,94vw);text-align:center;padding:16px;line-height:1.55;backdrop-filter:blur(9px)}strong{color:#ffdb87}#line{font-size:17px;margin:6px 0}#mic{background:#ffda89;color:#293333}#feedback{font-weight:400;color:#d2eee8;margin:5px}#stick{display:none;bottom:164px;left:20px;border-radius:50%;width:100px;height:100px;background:#1234}#nub{background:#fff9;width:40px;height:40px;position:absolute;left:29px;top:29px;border-radius:50%}footer{bottom:16px;right:18px}dialog{border:none;border-radius:24px;max-width:min(390px,90vw);color:#183844;padding:24px;line-height:1.7;touch-action:pan-y}dialog::backdrop{background:#122d3b88}#dot{position:fixed;top:50%;left:50%;width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 3px #000}
+@media(pointer:coarse),(max-width:700px){#stick{display:block}#map{width:105px}header{left:12px}aside{right:12px}b{font-size:23px}footer{top:135px;bottom:auto;right:12px}section{bottom:10px;padding:10px}#line{font-size:15px}}
+#cast{position:absolute;top:31%;left:50%;transform:translateX(-50%);width:min(400px,96%);text-align:center}#roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}body.flat{background:linear-gradient(150deg,#27584d,#162e41);height:100dvh}.flat #stick,.flat #dot{display:none}details{border-top:1px solid #ddd;padding:7px;cursor:pointer}summary{font-weight:bold}#dictionary{width:340px}#dictionary *{touch-action:pan-y}@media(max-height:550px){#cast{top:10%;width:46%}#cast p{display:none}#roles button{padding:4px}}@media(max-width:600px){header button{font-size:11px;padding:7px}}
+#levels{margin:8px 0;display:flex;background:#17363dec;width:fit-content;padding:3px;border-radius:24px}#levels button{padding:6px 13px;background:transparent;border:0;box-shadow:none}#levels [aria-pressed=true],#explore{background:#ffdc91;color:#18353c}#explore{margin:0 auto 8px}#panel{width:370px;max-height:80dvh}#panel,#panel *{touch-action:pan-y}#choices button{display:block;width:100%;margin:6px auto;text-align:left;background:#e8f2ec;color:#194641;box-shadow:none}#choices button:hover{background:#ffdc91}#choices{margin-bottom:16px}#route{background:#a9431e}.flat #mouse{display:none}
+@media(max-width:700px),(pointer:coarse){#mouse{display:none}#levels button{padding:5px 10px}#cast{top:36%}#cast p{display:none}header button{font-size:11px;padding:6px}#guide{font-size:0}#guide:after{content:'指南';font-size:11px}#stick{bottom:193px}}
+@media(max-height:510px){#cast{top:8%}#stick{bottom:16px}section{width:54vw}header{top:6px}small{margin-bottom:4px}}
+
+:root{--ink:var(--teal-12);--paper:var(--sand-1)}
+button,section,#place,dialog{background:var(--paper);color:var(--ink);border:1px solid var(--sand-5);box-shadow:0 4px 14px #13372e21}
+button:hover,#choices button:hover{background:var(--teal-4);color:var(--ink)}
+button:active{transform:translateY(1px)}
+#levels,#atlas,#choices button{background:var(--teal-3);color:var(--ink)}
+#levels [aria-pressed=true],#panel form button,#atlas:hover{background:var(--teal-11);color:white}
+#levels button{color:var(--ink)}
+#life,#mic,#explore{background:var(--amber-4);color:var(--amber-12);border-color:var(--amber-7)}
+#feedback{color:var(--sand-11)}section strong{color:var(--teal-11)}
+section{border-radius:20px;background:color-mix(in srgb,var(--paper) 94%,transparent)}
+header button,aside button,footer button{font-size:12px;padding:9px 12px}
+#atlas{margin-top:5px;width:100%}#map{cursor:pointer;border-color:var(--paper)}
+#panel{max-height:84dvh;overflow:auto}#panel b{font:700 24px Georgia}
+#choices button{border:0;border-radius:13px;padding:12px 14px}#choices{margin-top:10px}
+body.flat{background:radial-gradient(ellipse at top right,#52b8ad,transparent 62%),linear-gradient(155deg,#0d534d,#0b303c)}
+@media(max-width:700px){header button,aside button,footer button{padding:6px 8px;font-size:11px}footer{top:195px}#life{max-width:205px}#map{width:94px}#guide:after{display:none}#guide{font-size:11px}#cast{top:36%}#cast strong{font-size:11px}}
+@media(max-height:545px){aside{top:5px}#map{width:82px}footer{top:auto;bottom:10px}#cast{top:7%}header button,footer button{padding:5px 7px}header{left:6px}#life{max-width:180px}}
+#arrival{padding:0;width:min(690px,94vw);max-width:94vw;max-height:94dvh;background:#fffdf6;box-shadow:0 20px 90px #001d2880;border:0}
+#arrival::backdrop{background:rgba(7,37,43,.58);backdrop-filter:blur(7px)}
+#arrival,#arrival *{touch-action:pan-y}
+#setup{display:grid;grid-template-columns:43% 57%}
+.coast{position:relative;overflow:hidden;min-height:100%;background:#88ccce}
+.coast>svg,#model{position:absolute;inset:0;width:100%;height:100%}
+#city{position:absolute;top:26px;left:24px;font:italic bold 30px Georgia;color:#103e43;letter-spacing:-1px}
+#city small{letter-spacing:2px;font-size:9px}
+#tag{background:#093c41ed;padding:8px 16px;color:#fff8df;border-radius:30px;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:600}
+.fields{padding:29px 30px 25px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:bold;color:#387672}
+.fields h2{margin:4px 0 18px;font-size:24px}
+.fields label,legend{font-size:13px;font-weight:650}.fields fieldset{padding:0;margin:13px 0;border:0;min-width:0}
+#nickname{display:block;border-radius:12px;background:#fff;border:1px solid #cadbd5;font-size:16px;padding:11px 13px;margin-top:5px;width:100%;color:#103e43;user-select:text;outline-color:#14827c}
+.pair,.kit{display:flex;gap:8px;margin-top:6px}.fields button{border-radius:12px;box-shadow:none;flex:1;padding:9px 2px}
+.fields button[aria-pressed=true]{background:#ddf2e9;color:#0a605c;border-color:#10857d;box-shadow:inset 0 0 0 1px #10857d}
+.kit svg{display:block;margin:0 auto 5px;width:24px;height:24px;stroke:currentColor;stroke-linejoin:round;stroke-width:1.65;fill:none}
+.kit span{display:block;font-size:11px;font-weight:400;margin-top:2px;color:#52736e}
+#go{background:#086962;color:white;width:100%;padding:13px;margin-top:5px;font-size:15px}
+#cancelEdit{width:100%;background:none;border:0;padding:6px}
+#identity{max-width:195px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;margin:0 0 6px;background:#103d40e6;color:#fff5d6;border:0}
+#dialogue{width:min(570px,94vw);bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(115deg,#082f36ed,#104947dc);border:1px solid #c0f6ed42;color:#fffcf0;backdrop-filter:blur(14px);border-radius:9px 25px 25px 25px;box-shadow:0 10px 38px #07253040;padding:18px 24px;text-align:left}
+#dialogue #who{display:block;color:#ffdc95;font-size:13px;letter-spacing:.8px}
+#dialogue #line{font:500 20px/1.36 system-ui;margin:5px 0 7px}
+#dialogue #feedback{color:#c6e8e4;margin:5px 0;font-size:13px}
+#feedback:empty{display:none}
+#actions:not([hidden]){display:flex;gap:8px;align-items:center;margin-top:13px}
+#actions button{border:1px solid #fff4;color:#e8fffb;background:#ffffff0e;box-shadow:none;padding:9px 15px}
+#actions #mic{background:#ffda91;color:#12383b;border-color:transparent}
+#actions button:hover{filter:brightness(1.15)}
+#dialogue:not(.talk){text-align:center;width:fit-content;max-width:92vw;padding:9px 18px;border-radius:18px;background:#07333bc7;pointer-events:none}
+#dialogue:not(.talk) #who{display:none}#dialogue:not(.talk) #line{font-size:14px;margin:0}
+#dialogue:not(.talk) #feedback{font-size:11px;margin:3px 0 0}#explore{pointer-events:auto}
+@media(max-width:700px){#setup{display:block}.coast{height:21dvh;min-height:115px}.fields{padding:14px 20px}.fields h2{font-size:20px;margin:0 0 9px}.fields fieldset{margin:8px 0}.eyebrow{display:none}#city{left:15px;top:14px;font-size:23px}#city small{font-size:8px;letter-spacing:1px}#tag{left:15px;transform:none;bottom:12px;font-size:11px}#dialogue{padding:12px 16px;bottom:max(8px,env(safe-area-inset-bottom))}#dialogue #line{font-size:16px}#actions button{padding:8px 12px}#stick{bottom:220px}#identity{max-width:175px}.flat #cast{top:36%}}
+@media(max-height:540px) and (min-width:701px){.fields{padding:12px 22px}.fields fieldset{margin:6px 0}.fields h2{margin:0}.eyebrow{display:none}#dialogue{width:51vw;padding:10px 14px;bottom:6px}#dialogue #line{font-size:15px}}
+#arrival{width:min(825px,95vw);border-radius:24px;background:#fffcf5}
+#setup{grid-template-columns:43% 57%}
+.studio{position:relative;min-height:100%;background:radial-gradient(ellipse at 50% 77%,#f5ead9 0 23%,transparent 23.5%),linear-gradient(#8fd1cc,#d9efe1 75%,#aad2c6 75%)}
+#city{top:18px;left:20px;font-size:25px}#model{touch-action:none;cursor:grab}#model:active{cursor:grabbing}
+.spin{position:absolute;bottom:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.spin button{font-size:22px;line-height:1;padding:7px 10px}
+#tag{position:static;transform:none;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+#nickname{width:52%;min-width:0;margin:0}
+.fields{padding:22px 26px}.fields h2{margin:4px 0 12px}
+#parts{display:flex;gap:5px;margin:16px 0 10px}
+#parts button{background:transparent;border:0;border-radius:0;padding:7px;color:#617b77}
+#parts button[aria-pressed=true]{color:#086962;box-shadow:inset 0 -3px #138876}
+#rack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#rack button{position:relative;padding:0;background:#f0f0e8;overflow:hidden}
+#rack button[aria-pressed=true]{background:#d9f2e7}
+#rack button[aria-pressed=true]:after{content:'✓';position:absolute;right:6px;top:5px;background:#086962;color:white;border-radius:50%;width:18px;height:18px}
+#rack canvas{width:100%;height:clamp(70px,12vh,102px)}
+#owned{color:#456863;font-size:12px;margin:12px 0}
+#cancelEdit{max-width:70px}#go{flex:3;margin:0}
+.locked,.locked *{cursor:none!important}
+@media(max-width:700px){#setup{display:block}.studio{height:32dvh;min-height:170px}#city{font-size:18px;left:12px;top:12px}#city small{font-size:7px;letter-spacing:1px}.spin{justify-content:space-between;padding:0 12px;bottom:8px}#tag{font-size:11px;padding:4px 11px}#model{height:94%}.fields{padding:12px 16px}.fields h2{display:none}#parts{margin:8px 0}#rack canvas{height:clamp(56px,10dvh,84px)}#owned{margin:7px 0}.fields button{padding:7px 2px}}
+</style><style>#dialogue:not(.talk) #reply,.talk #reading,#reading:empty{display:none}#reply{background:#ffffff18;padding:10px 14px;border-radius:10px;color:#ffdc95}#answer,#reading{color:white;font:600 clamp(16px,2vw,20px)/1.4 system-ui}#dialogue.talk{max-height:68dvh;overflow:auto}</style>
+<style>
+header nav{display:flex;align-items:stretch;background:#102d38ed;padding:5px;border:1px solid #fff4;border-radius:15px;width:fit-content;box-shadow:0 5px 16px #09253230}
+header nav button,header nav #guide{display:grid;justify-items:center;gap:4px;min-width:62px;font:600 11px system-ui;border:none;border-radius:10px;color:#fff9ea;background:none;padding:7px 9px;box-shadow:none;margin:0}
+header nav button:before{content:'✧';font:21px Georgia;color:#ffce83}
+header nav #guide:before{content:'⌖'}header nav #guide:after{display:none}header nav #words:before{content:'✎'}header nav #music:before{content:'♫'}
+header nav button:hover,header nav #guide:hover{background:#326060}
+#levels,header #life,aside #atlas,footer button,#identity,#place{border-radius:9px;box-shadow:none}
+#levels button{border-radius:6px}
+#panel{width:min(435px,93vw);background:#fffbef;border-radius:19px;border:1px solid #fff8;padding:23px;box-shadow:0 14px 65px #071e343d}
+#panel #title{letter-spacing:0;font:700 22px Georgia,system-ui;color:#133f42}
+#panel #desc{line-height:1.62}
+#panel #choices button{border-radius:10px;box-shadow:none;padding:10px;background:#e5eeea;color:#163d40;border:1px solid #d1e2da}
+#panel #choices .tokens{background:#123946;padding:13px;border-radius:13px;margin-bottom:12px}
+#panel #choices .tokens button{width:auto;display:inline-block;margin:2px;background:#ffffff12;color:#fff4de;font:600 19px Georgia;border:none;padding:6px}
+#panel #choices .tokens button:hover,#panel #choices .tokens .selected{background:#ffce83;color:#133438}
+#panel #choices button:hover{background:#ffdda0}
+@media(max-width:700px),(max-height:550px){header nav button,header nav #guide{min-width:40px;padding:4px;font-size:10px}header nav button:before{font-size:15px}header nav{padding:2px}header #levels{margin:4px 0}}
+</style>
+<style>
+#dialogue.talk{padding:13px 17px;bottom:10px;max-height:46dvh;touch-action:pan-y}
+#dialogue.talk *{touch-action:pan-y}
+#dialogue.talk #explore{float:right;margin:0 0 4px 8px;padding:6px 11px;font-size:12px}
+#dialogue.talk #line{font-size:16px}#dialogue.talk #reply{padding:5px 10px}#reply small{display:none}
+#dialogue.talk #actions{margin-top:6px}#dialogue.talk #actions button{padding:7px 10px}
+@media(max-height:550px){#dialogue.talk{max-height:43dvh;padding:8px 13px;bottom:4px;width:min(490px,94vw)}#dialogue.talk #line,#dialogue.talk #answer{font-size:13px;margin:2px 0}#dialogue.talk #feedback,#dialogue.talk #who{font-size:11px;margin:2px 0}#dialogue.talk #actions button{font-size:11px;padding:5px}}
+
+/* v18: compact left controls and contextual E prompt. */
+header nav button,header nav #guide{min-width:46px;padding:5px 6px;font-size:10px;gap:2px}
+header nav button:before,header nav #guide:before{font-size:16px}
+header #levels button:not([aria-pressed=true]){display:none}
+header #levels button[aria-pressed=true]{opacity:1;cursor:default;pointer-events:none;font-size:11px}
+footer{top:auto!important;left:14px;bottom:14px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+footer #mouse,footer #reset{display:none}
+#controlsHelp{background:#16252dbe;color:#fff;border:1px solid #ffffff68;font-size:12px;border-radius:9px;padding:8px 12px}
+body:not(.flat) #dialogue:not(.talk){background:none;border:0;box-shadow:none;backdrop-filter:none}
+body:not(.flat) #dialogue:not(.talk) #line,body:not(.flat) #dialogue:not(.talk) #feedback{display:none}
+body:not(.flat):not(.has-nearby) #dialogue:not(.talk){display:none}
+#explore{color:#28323a!important;background:#fff!important;border:1px solid #f2f4ef!important;border-radius:8px!important;box-shadow:0 3px 16px #0002;padding:8px 13px!important;font-size:13px}
+#panel.workPanel{position:fixed;inset:auto 0 12px;margin:0 auto;max-width:min(480px,94vw);max-height:40dvh;overflow:auto;padding:14px 18px;background:#13353aef;color:#fff;border:1px solid #b9d6d0;border-radius:18px;box-shadow:0 5px 22px #0004}
+#panel.workPanel::backdrop{background:transparent;backdrop-filter:none}
+#panel.workPanel #choices{display:flex;flex-wrap:wrap;gap:6px}
+#panel.workPanel #choices button{width:auto;font-size:12px;flex:1 0 auto;padding:8px 10px}
+#panel.workPanel .work-feedback,#panel.workPanel #shiftPay{flex:1 0 100%;margin:2px 0;color:#e1f5e7}
+#panel.workPanel #title{color:#dcece4;font-weight:700}
+#panel.workPanel #desc{color:#fff;font-size:16px;margin:7px 0}
+@media(max-width:700px){footer{bottom:9px;left:9px}#controlsHelp{padding:5px 8px;font-size:10px}#panel.workPanel{max-height:45dvh}}
+#todayMission{margin-top:6px;background:#1f6657;color:#fff;box-shadow:0 2px 10px #07352b30;border-radius:9px;font-size:12px}
+#panel.cafePanel{position:fixed;inset:auto 0 12px;margin:0 auto;max-width:min(470px,94vw);max-height:min(69dvh,570px);overflow:auto;background:#f9f6eb;padding:17px 20px}
+#panel.cafePanel::backdrop{background:transparent}
+#panel.cafePanel #desc{font-size:19px;font-weight:650;color:#153a3d}
+#panel .cafe-goal,#panel .cafe-progress,#panel .cafe-feedback{font-size:14px;margin:6px 0;line-height:1.4}
+#panel .cafe-progress{color:#5b746b}
+#panel #choices .cafe-mic{font-size:16px;background:#196557;color:white;text-align:center}
+#panel #choices .cafe-mic:disabled{opacity:.45}
+#panel .cafe-record small{font-size:12px;letter-spacing:0;margin:0 0 6px;color:#405f55}
+#panel .cafe-record p{margin:8px 0 3px}
+@media(max-width:700px){#todayMission{font-size:11px}#panel.cafePanel{max-height:74dvh;padding:12px 14px}#panel.cafePanel #desc{font-size:16px}}
+#chatToggle{background:#e8f4ef;color:#145a4c;border:1px solid #9bccb8} #answer{line-height:1.55;max-height:106px;overflow:auto} #feedback{overflow-wrap:anywhere} #reply,#hint{display:none!important} #dialogue.talk{max-width:460px} #dialogue.talk #line{font-size:18px} #dialogue.talk #feedback{max-height:48px;overflow:auto;line-height:1.3} </style><style>#dialogue.talk #reply:not([hidden]){display:flex!important;gap:8px;align-items:center;padding:9px;border-radius:12px;background:#eff7f4;color:#163c37}#dialogue #reply #answer{flex:1;color:#163c37}#reply button{background:transparent;color:#285951;font-size:12px;white-space:nowrap;padding:5px}#counter{white-space:nowrap;color:#466}#newTown{position:absolute;top:82px;left:20px;z-index:9;color:#26483c;background:#f6e6b4;border-radius:20px;padding:6px 12px;display:inline-block;text-decoration:none;font-size:13px}#dialogue.talk #reply #counter{display:inline!important}</style><canvas id=world></canvas><header><b>Lingo Town</b><small>SYDNEY &nbsp; / &nbsp; 09</small><button id="identity">我的角色</button><nav><button id=guide>街区指南</button> <button id=words>笔记本</button> <button id=book>探索</button><button id=music>音乐</button><button id=citySelect30>地图选择 · M</button></nav><div id=levels><button disabled>初级</button><button disabled>中级</button><button disabled>高级</button></div><button id=life></button><br><button id=todayMission hidden>今日生活 · 咖啡店</button><br><button hidden id=route></button></header>
+<aside><canvas id=map width=300 height=300></canvas><span id=place>George St</span><button id=atlas>地图　M</button></aside><div id=dot></div><div id=stick><div id=nub></div></div>
+<footer><button id=controlsHelp>操作指南 · Tab</button><button id=mouse>固定视角 · F</button> <button id=reset>回到起点</button></footer>
+<div id=cast hidden><strong>语音练习 · 设备未启用 WebGL 2</strong><p>选择一位街坊，听听他们怎么说</p><div id=roles></div></div><dialog id=dictionary><b>Street English</b><p>点击街头英文查看意思</p><div id=entries></div><form method=dialog><button>返回</button></form></dialog><dialog id=panel><button id=panelClose29 type=button aria-label="关闭对话">✕</button><b id=title></b><p id=desc></p><div class=npcCn30 id=panelCn30 hidden></div><div id=choices></div><form method=dialog><button>返回街区</button></form></dialog><section id="dialogue"><button id=closeTalk29 hidden aria-label="关闭对话">✕</button><button id=explore hidden></button><strong id=who></strong><div id=line></div><div class=npcCn30 id=npcCn30 hidden></div><div id=reading></div><div id=reply><button id=backLine>上一句</button><div id=answer></div><small id=counter></small><button id=nextLine>下一句</button></div><div id=feedback></div><div id=actions><button id=repeat>重听 · R</button> <button id=mic>开口说 · V</button> <input id=typed29 placeholder="或输入英文" maxlength=220 autocomplete=off aria-label="英文回答"> <button id=send29>提交</button> <button id=hint>中文提示</button> <button id=chatToggle hidden></button></div></section>
+<dialog id=info><b>操作指南 · Tab</b><p>三城地标示意街区。悉尼初级、伦敦中级、纽约高级。悉尼从街道中心出发，按 M 选择四张地图。点击「今日生活」即可进入咖啡店的真实任务：用英语点单、付款、取餐。也可以自由探索。按 M 切换城市，靠近英文物品时按 E 学英语。点击钱包打工（A$40/小时，实际服务时间计薪）或租房，M 打开地图快速移动。黄点为任务角色，路人须按 E 才会开口。靠近店员或任务角色，滚轮切换提示，按 V 开麦。本机识别，按 V 开麦，再按 V 或点击结束，单次最长20秒。语音模型首次下载约 98 MB，之后在本机转写；游戏服务器不接收录音。NPC 使用预下载语音，不调用 AI 对话。无需照读固定句子。箭头为自己。沿浅色人行道探索，走进绿色招牌的咖啡店。</p><p>电脑用 WASD 行走，按住左 Shift 跑步，点击街景锁定并隐藏鼠标，移动鼠标转向，Esc 或 F 释放，M 地图，V 开麦，R 重听，E 互动。仅靠近可互动的物品时显示白色 E 提示。手机用左摇杆移动，划屏转向。靠近角色后点击说话。建议用 Chrome 或 Safari 并允许麦克风。浏览器可能将语音发送给识别服务。耳机支持慢速重听，按 E 阅读英文牌并点选单词，按 N 打开本机笔记本，跑鞋使移速提高 25%。姓名和穿搭保存在本机。</p><p><strong>语音自测</strong>　先播放录音，再说 Coffee, please. 录音在本机处理，测试结果不计入任务。</p><button id=voicePlay>试听店员录音</button> <button id=voiceCheck>开麦测试</button> <button id=mimoCheck>开麦自测</button> <button id=revokeVoice>停止语音识别</button><p id=voiceResult aria-live=polite></p><p id=log></p><p>街头招牌 · Lingo Town 原创矢量设计　人物 · Quaternius · Ultimate Modular Characters &amp; Women (CC0) · Three.js · Radix Colors (MIT)</p><button onclick="info.close()">继续探索</button></dialog>
+<dialog id="arrival" aria-labelledby="welcome"><form id="setup">
+<div class="studio">
+<a id="newTown" href="grove.html">蓝花楹市中心</a><div id="city">Lingo Town<small>WORLD　 /　 WARDROBE</small></div>
+<canvas id="model" aria-label="角色试衣预览，拖动旋转"></canvas>
+<div class="spin"><button type="button" id="leftTurn" aria-label="左转">↶</button><span id="tag"></span><button type="button" id="rightTurn" aria-label="右转">↷</button></div>
+</div>
+<div class="fields"><div class="eyebrow">HARBOUR WALK　 /　 08</div><h2 id="welcome">创建你的角色</h2>
+<div class="pair"><input aria-label="姓名" id="nickname" autocomplete="off" placeholder="你的名字" maxlength="16" required pattern=".*\S.*"><button type="button" data-avatar="0">女生</button><button type="button" data-avatar="1">男生</button></div>
+<div id="parts"><button type="button">形象</button><button type="button">发型</button><button type="button">服装</button><button type="button">鞋子</button><button type="button">头饰</button></div>
+<div id="rack"></div>
+<div id="owned">✓　已自带　耳机 · 笔记本 · 跑鞋</div>
+<div class="pair"><button type="button" id="cancelEdit">取消</button><button id="go">进入小镇　→</button></div>
+</div></form></dialog>
+<style id="dialogStyle29">
+#dialogue.talk,#panel.cafePanel,#panel.workPanel{width:min(900px,94vw);max-width:none;border:0;background:rgba(255,253,245,.95);color:#183a35;border-radius:27px;padding:20px 28px;text-align:center;box-shadow:0 8px 30px #13284028;max-height:72dvh;overflow:auto;backdrop-filter:blur(8px)}
+#dialogue.talk{bottom:23px}#dialogue.talk #who,#panel.cafePanel #title,#panel.workPanel #title{font:500 17px/1.4 system-ui;letter-spacing:1.2px;color:#517069;display:block;padding:0 42px;margin:0 0 8px}
+#dialogue.talk #line,#panel.cafePanel #desc,#panel.workPanel #desc{font:700 clamp(22px,3vw,34px)/1.24 Georgia,serif;color:#183a35;margin:8px 0 13px}
+#dialogue.talk #reply:not([hidden]),#panel .guide29{background:#e8f0ec;border-radius:20px;display:flex;align-items:center;gap:8px;padding:8px 12px;margin:9px 0;color:#183a35}
+#dialogue.talk #answer,#panel .guide29 span{font:500 clamp(17px,2.5vw,26px)/1.4 system-ui;color:#183a35;flex:1;min-width:0}#dialogue.talk #counter,#panel .guide29 small{display:block;letter-spacing:0;color:#517069;font:500 13px system-ui;white-space:nowrap;margin:0}
+#dialogue.talk button,#panel.cafePanel button,#panel.workPanel button{background:#e7efe9;border:0;border-radius:15px;color:#183a35;font:500 15px system-ui;box-shadow:none;padding:12px 16px;white-space:nowrap}
+#dialogue.talk #mic,#panel.cafePanel .cafe-mic,#panel.workPanel #choices>button:first-of-type{background:#176556;color:white}
+#dialogue.talk #actions:not([hidden]){justify-content:center;flex-wrap:wrap;gap:7px;margin:12px 0 0}#dialogue.talk input,#panel .type29 input{background:#e7efe9;color:#183a35;border:0;border-radius:15px;font:500 16px system-ui;padding:12px 16px;width:min(42%,365px);user-select:text;touch-action:auto;min-width:160px}
+#dialogue.talk #hint{font-size:12px;padding:9px 12px}#dialogue.talk #feedback{color:#48685f;font-size:13px;margin:6px 0}
+#closeTalk29,#panelClose29{display:none}#dialogue.talk #closeTalk29:not([hidden]),#panel.cafePanel #panelClose29,#panel.workPanel #panelClose29{display:block;position:absolute;top:15px;right:18px;padding:9px 14px}
+#dialogue[data-walker=yes].talk #explore{display:none}#dialogue[data-walker=yes] #hint{display:none}
+#panel.cafePanel,#panel.workPanel{position:fixed;inset:auto 0 23px;margin:0 auto}#panel.cafePanel::backdrop,#panel.workPanel::backdrop{background:transparent}#panel.cafePanel #choices,#panel.workPanel #choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#panel .guide29,#panel .cafe-goal,#panel .cafe-progress,#panel .cafe-feedback,#panel .work-feedback,#panel #shiftPay{width:100%;flex:1 0 100%;margin:3px 0;color:#48685f;order:0}#panel.cafePanel #choices button,#panel.workPanel #choices button{width:auto;display:inline-block;margin:0;box-shadow:none;border:0;background:#e7efe9}
+#panel.cafePanel #choices .cafe-mic,#panel.workPanel #choices>button:first-of-type{background:#176556;color:#fff}#panel .type29{display:flex;flex:0 1 45%;gap:6px;margin:0;align-items:center}#panel .type29 input{width:100%}
+#panel.cafePanel>form[method=dialog],#panel.workPanel>form[method=dialog]{display:none}#panel .guide29 button:disabled{opacity:.45}#dialogue.talk #reply[hidden],#dialogue.talk #actions[hidden],#dialogue.talk [hidden]{display:none!important}
+@media(max-width:700px){#dialogue.talk,#panel.cafePanel,#panel.workPanel{padding:14px 14px;border-radius:22px;max-height:64dvh;bottom:8px}#dialogue.talk #who,#panel.cafePanel #title,#panel.workPanel #title{font-size:12px}#dialogue.talk button,#panel.cafePanel button,#panel.workPanel button{padding:8px 9px;font-size:12px}#dialogue.talk #counter,#panel .guide29 small{font-size:10px}#dialogue.talk input,#panel .type29 input{padding:9px;font-size:14px;min-width:100px}#dialogue.talk #hint{display:none}}
+#panel.cafePanel #choices,#panel.workPanel #choices{gap:7px}#panel .guide29{order:1}#panel .replay29{order:2}#panel #choices>button:not(.replay29):not(.secondary29){order:3}#panel .type29{order:4}#panel .cafe-feedback,#panel .work-feedback{order:5}#panel .secondary29{display:none!important}#panel.cafePanel [hidden],#panel.workPanel [hidden]{display:none!important}
+</style><style>.npcCn30{color:#517069;font:500 16px/1.45 system-ui;margin:-4px 0 10px;letter-spacing:.15px}.npcCn30[hidden]{display:none!important}#newTown{display:none!important}@media(max-width:700px){.npcCn30{font-size:13px}}</style><script src="recognition.js"></script><script src="lt30.js?v=30.1"></script><script src="voice31.js?v=31.1"></script><script src="vocab31.js?v=32.0"></script><script src="vocab32.js?v=32.0"></script><script src="town-v31.js?v=32.0" defer></script></html>
